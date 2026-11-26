@@ -18,7 +18,21 @@ public class ApiService : IApiService
         using var respuesta = await _httpClient.GetAsync(
             "https://www.freetogame.com/api/games");
 
-        respuesta.EnsureSuccessStatusCode();
+        if (!respuesta.IsSuccessStatusCode)
+        {
+            int codigo = (int)respuesta.StatusCode;
+
+            string mensaje = codigo switch
+            {
+                400 => "No se pudo procesar la solicitud. Intentá nuevamente. (HTTP 400)",
+                404 => "No se encontró la información solicitada. (HTTP 404)",
+                >= 500 => $"El servidor tiene un problema. Intentá más tarde. (HTTP {codigo})",
+                _ => $"No se pudieron cargar los juegos. Intentá nuevamente. (HTTP {codigo})"
+            };
+
+            throw new HttpRequestException(
+                mensaje, null, respuesta.StatusCode);
+        }
 
         var juegos = await respuesta.Content
             .ReadFromJsonAsync<List<Juego>>();

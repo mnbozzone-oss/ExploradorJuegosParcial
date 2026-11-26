@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:ExploradorJuegos.ViewModels"
+    xmlns:models="clr-namespace:ExploradorJuegos.Models"
+    x:Class="ExploradorJuegos.Views.FavoritosPage"
+    x:DataType="viewmodels:FavoritosViewModel"
+    x:Name="PaginaFavoritos"
+    Title="Mis favoritos">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="12">
+
+        <Button
+            Text="Cargar favoritos"
+            Command="{Binding CargarCommand}" />
+
+        <Label
+            Grid.Row="1"
+            Text="{Binding Mensaje}"
+            FontSize="14" />
+
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Favoritos}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:JuegoFavorito">
+                    <VerticalStackLayout Padding="10" Spacing="6">
+
+                        <Label
+                            Text="{Binding Nombre}"
+                            FontSize="20" />
+
+                        <Label Text="{Binding Genero}" />
+
+                        <Label Text="{Binding Plataforma}" />
+
+                        <Button
+                            Text="Eliminar"
+                            Command="{Binding Source={x:Reference PaginaFavoritos}, Path=BindingContext.EliminarCommand}"
+                            CommandParameter="{Binding .}" />
+
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -8,7 +8,13 @@
     x:DataType="viewmodels:MainViewModel"
     Title="Explorador de juegos">
 
-    
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+        Text="Favoritos"
+        Command="{Binding VerFavoritosCommand}" />
+    </ContentPage.ToolbarItems>
+
+
     <Grid
         Padding="20"
         RowDefinitions="Auto,Auto,Auto,Auto,*"

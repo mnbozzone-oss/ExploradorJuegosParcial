@@ -7,6 +7,7 @@ namespace ExploradorJuegos
         {
             InitializeComponent();
             Routing.RegisterRoute("detallejuego", typeof(DetalleJuegoPage));
+            Routing.RegisterRoute("favoritos", typeof(FavoritosPage));
         }
     }
 }

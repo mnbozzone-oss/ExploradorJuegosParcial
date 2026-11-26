@@ -48,6 +48,27 @@
                 FontSize="14"
                 LineBreakMode="CharacterWrap" />
 
+            <Button
+                 Text="Guardar favorito"
+                  Command="{Binding GuardarFavoritoCommand}" />
+
+            <Label
+                 Text="{Binding Mensaje}"
+                 FontSize="14" />
+
+
+            <Button           
+             Text="Tomar foto"
+             Command="{Binding TomarFotoCommand}" />
+
+            <Image
+             Source="{Binding FotoRuta}"
+             HeightRequest="200"
+             Aspect="AspectFit" />
+            
+            
+        
+        
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

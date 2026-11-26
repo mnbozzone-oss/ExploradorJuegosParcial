@@ -14,7 +14,7 @@ public class MainViewModel : BaseViewModel
     private Juego? _juegoSeleccionado;
     private bool _navegando;
     public ObservableCollection<Juego> Juegos { get; } = new();
-
+    public ICommand VerFavoritosCommand { get; }
     public ICommand CargarJuegosCommand { get; }
     public ICommand VerDetalleCommand { get; }
     public string Mensaje
@@ -52,8 +52,33 @@ public class MainViewModel : BaseViewModel
         VerDetalleCommand = new Command(
           async () => await AbrirDetalleAsync());
 
+        VerFavoritosCommand = new Command(
+         async () => await AbrirFavoritosAsync());
+
     }
-    private async Task AbrirDetalleAsync()
+    private async Task AbrirFavoritosAsync()
+    {
+        if (_navegando)
+        {
+            return;
+        }
+
+        try
+        {
+            _navegando = true;
+
+            await Shell.Current.GoToAsync("favoritos");
+        }
+        catch (Exception)
+        {
+            Mensaje = "No se pudieron abrir los favoritos.";
+        }
+        finally
+        {
+            _navegando = false;
+        }
+    }
+ private async Task AbrirDetalleAsync()
     {
         if (JuegoSeleccionado is null || _navegando)
             return;
@@ -106,15 +131,7 @@ public class MainViewModel : BaseViewModel
         }
         catch (HttpRequestException ex) when (ex.StatusCode.HasValue)
         {
-            int codigo = (int)ex.StatusCode.Value;
-
-            Mensaje = codigo switch
-            {
-                400 => "No se pudo procesar la solicitud. Intentá nuevamente. (HTTP 400)",
-                404 => "No se encontró la información solicitada. (HTTP 404)",
-                >= 500 => $"El servidor tiene un problema. Intentá más tarde. (HTTP {codigo})",
-                _ => $"No se pudieron cargar los juegos. Intentá nuevamente. (HTTP {codigo})"
-            };
+            Mensaje = ex.Message;
         }
         catch (HttpRequestException)
         {
